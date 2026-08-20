@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hamda's Secret World ✨</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    user-select:none;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    overflow:hidden;
+    color:#fff;
+    background:#080516;
+}
+
+/* ================= PAGE SYSTEM ================= */
+
+.page{
+    display:none;
+    position:absolute;
+    inset:0;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:25px;
+
+    animation:pageIn .7s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:scale(.94);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ================= BACKGROUNDS ================= */
+
+#page1{
+    background:
+        radial-gradient(circle at 20% 15%,#b55de5 0%,transparent 27%),
+        radial-gradient(circle at 85% 75%,#4c1c80 0%,transparent 35%),
+        linear-gradient(135deg,#0b0317,#291047,#10051f);
+}
+
+#page2{
+    background:
+        radial-gradient(circle at 50% 40%,#f05dbb 0%,transparent 25%),
+        radial-gradient(circle at 15% 80%,#54218d 0%,transparent 35%),
+        linear-gradient(135deg,#120522,#4a155d,#19052f);
+}
+
+#page3{
+    background:
+        radial-gradient(circle at 50% 35%,rgba(255,255,255,.2),transparent 18%),
+        radial-gradient(circle at 20% 80%,#24b8ce,transparent 30%),
+        linear-gradient(135deg,#35d4d2,#2478c8,#20265e);
+}
+
+#page4{
+    background:
+        radial-gradient(circle at 50% 40%,#ef4a9c,transparent 35%),
+        radial-gradient(circle at 10% 80%,#651a68,transparent 35%),
+        linear-gradient(135deg,#371039,#8f226c,#20102d);
+}
+
+#page5{
+    background:
+        radial-gradient(circle at 50% 50%,#142e60,transparent 38%),
+        linear-gradient(135deg,#030716,#101e43,#050816);
+}
+
+#page6{
+    background:
+        radial-gradient(circle at 25% 75%,#22c4a4,transparent 35%),
+        radial-gradient(circle at 80% 20%,#267ab1,transparent 35%),
+        linear-gradient(135deg,#06333d,#08736f,#062f3e);
+}
+
+/* ================= STARS ================= */
+
+.stars{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+        radial-gradient(#fff 1px,transparent 1px),
+        radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);
+
+    background-size:70px 70px,120px 120px;
+    background-position:10px 20px,40px 60px;
+
+    opacity:.4;
+}
+
+.star{
+    position:absolute;
+    color:white;
+    font-size:14px;
+
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+/* ================= FLOATING ================= */
+
+.floating{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.float-item{
+    position:absolute;
+    bottom:-80px;
+
+    font-size:28px;
+    opacity:.65;
+
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.7;
+    }
+
+    100%{
+        transform:
+            translateY(-120vh)
+            rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    width:min(850px,100%);
+    position:relative;
+    z-index:5;
+}
+
+h1{
+    font-size:clamp(32px,6vw,65px);
+    line-height:1.05;
+    margin-bottom:18px;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,.3),
+        0 0 35px rgba(190,80,255,.4);
+}
+
+h2{
+    font-size:clamp(23px,4vw,40px);
+    margin-bottom:15px;
+}
+
+p{
+    font-size:16px;
+    line-height:1.7;
+    color:rgba(255,255,255,.85);
+}
+
+/* ================= MUSIC BUTTON ================= */
+
+.music-control{
+    position:fixed;
+
+    top:18px;
+    right:18px;
+
+    z-index:100;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    background:rgba(20,10,35,.65);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:13px;
+    font-weight:bold;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.25);
+
+    transition:.3s;
+}
+
+.music-control:hover{
+    transform:scale(1.05);
+    background:rgba(110,50,140,.75);
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+    border:none;
+    outline:none;
+
+    color:white;
+    cursor:pointer;
+
+    padding:13px 28px;
+    margin-top:24px;
+
+    border-radius:30px;
+
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:.5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #bd62e9,
+            #7b45d7
+        );
+
+    box-shadow:
+        0 8px 25px rgba(128,60,220,.45),
+        inset 0 1px rgba(255,255,255,.3);
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 12px 35px rgba(207,105,255,.55);
+}
+
+.btn:active{
+    transform:scale(.96);
+}
+
+/* ================= PAGE 1 ================= */
+
+.access-card{
+
+    width:min(500px,95%);
+
+    padding:40px 30px;
+
+    background:rgba(20,8,38,.65);
+
+    border:
+        1px solid rgba(222,165,255,.35);
+
+    border-radius:30px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.5),
+        0 0 60px rgba(181,90,235,.12);
+
+    backdrop-filter:blur(18px);
+}
+
+.lock-icon{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+    animation:lockPulse 2s infinite;
+}
+
+@keyframes lockPulse{
+
+    50%{
+        transform:scale(1.12);
+
+        filter:
+            drop-shadow(
+                0 0 20px #cf80ff
+            );
+    }
+}
+
+.access-title{
+
+    color:#e3b8ff;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    margin-bottom:15px;
+}
+
+.code-dots{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:8px;
+
+    margin:22px 0;
+}
+
+.code-dot{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border:
+        1px solid rgba(255,255,255,.3);
+}
+
+.code-dot.active{
+
+    background:#d789ff;
+
+    box-shadow:
+        0 0 15px #d789ff;
+}
+
+.code-input{
+
+    width:250px;
+
+    padding:15px;
+
+    border:none;
+    outline:none;
+
+    text-align:center;
+
+    border-radius:15px;
+
+    background:
+        rgba(0,0,0,.35);
+
+    border:
+        1px solid rgba(220,170,255,.45);
+
+    color:#fff;
+
+    font-size:22px;
+
+    letter-spacing:7px;
+}
+
+.code-input:focus{
+
+    border-color:#d789ff;
+
+    box-shadow:
+        0 0 20px
+        rgba(215,137,255,.3);
+}
+
+.hint{
+
+    color:#d8b4f7;
+
+    font-size:13px;
+
+    margin-top:12px;
+}
+
+.error{
+
+    display:none;
+
+    color:#ff8fae;
+
+    margin-top:12px;
+
+    font-weight:bold;
+}
+
+/* ================= PAGE 2 ================= */
+
+.envelope{
+
+    width:145px;
+    height:105px;
+
+    margin:35px auto 15px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:65px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f2c5ff,
+            #9d5bc8
+        );
+
+    border-radius:15px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.4),
+        0 0 35px
+        rgba(255,150,245,.25);
+
+    animation:
+        envelopeFloat
+        2s
+        infinite
+        ease-in-out;
+}
+
+@keyframes envelopeFloat{
+
+    50%{
+        transform:
+            translateY(-10px)
+            rotate(2deg);
+    }
+}
+
+.envelope:hover{
+    transform:
+        scale(1.08)
+        rotate(-2deg);
+}
+
+.click-text{
+
+    font-size:13px;
+
+    color:#f3d7ff;
+}
+
+.letter{
+
+    display:none;
+
+    width:min(570px,95%);
+
+    max-height:65vh;
+
+    overflow:auto;
+
+    padding:32px;
+
+    text-align:left;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,245,255,.97),
+            rgba(235,208,250,.95)
+        );
+
+    color:#382044;
+
+    border-radius:10px;
+
+    box-shadow:
+        0 30px 70px
+        rgba(0,0,0,.5);
+
+    transform:rotate(-1deg);
+
+    animation:
+        letterOpen
+        .7s
+        ease;
+}
+
+@keyframes letterOpen{
+
+    from{
+        opacity:0;
+        transform:
+            scale(.7)
+            rotate(-5deg);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            scale(1)
+            rotate(-1deg);
+    }
+}
+
+.letter h2{
+
+    color:#7a318d;
+
+    text-align:center;
+}
+
+.letter p{
+    color:#432b4e;
+}
+
+.signature{
+
+    text-align:right;
+
+    color:#8c3da1!important;
+
+    font-weight:bold;
+
+    margin-top:20px;
+}
+
+/* ================= PAGE 3 ================= */
+
+.cake-stage{
+
+    position:relative;
+
+    width:220px;
+    height:230px;
+
+    margin:20px auto;
+}
+
+.cake{
+
+    position:absolute;
+
+    left:25px;
+    bottom:20px;
+
+    width:170px;
+    height:100px;
+
+    background:
+        linear-gradient(
+            #e7c8ff,
+            #9d65c5
+        );
+
+    border-radius:
+        20px 20px
+        30px 30px;
+
+    box-shadow:
+        0 20px 35px
+        rgba(0,0,0,.3),
+
+        0 0 35px
+        rgba(226,161,255,.25);
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.cake:hover{
+    transform:scale(1.05);
+}
+
+.cake-top{
+
+    position:absolute;
+
+    left:0;
+    top:-20px;
+
+    width:170px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:#f8eaff;
+
+    box-shadow:
+        inset 0 -10px #d4a4ec;
+}
+
+.cake-layer{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    height:15px;
+
+    background:#c58de2;
+
+    border-radius:50%;
+}
+
+.layer1{
+    top:35px;
+}
+
+.layer2{
+    top:65px;
+}
+
+.candle{
+
+    position:absolute;
+
+    width:16px;
+    height:65px;
+
+    top:-70px;
+    left:77px;
+
+    border-radius:5px;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #fff 0,
+            #fff 8px,
+            #d69aed 8px,
+            #d69aed 16px
+        );
+
+    z-index:4;
+}
+
+.flame{
+
+    position:absolute;
+
+    width:22px;
+    height:32px;
+
+    top:-30px;
+    left:-3px;
+
+    background:#ffd35e;
+
+    border-radius:
+        50% 50% 50% 0;
+
+    transform:rotate(-45deg);
+
+    box-shadow:
+        0 0 25px #ffbd39,
+        0 0 50px #ff9d00;
+
+    animation:
+        flame
+        .5s
+        infinite
+        alternate;
+}
+
+@keyframes flame{
+
+    to{
+        transform:
+            rotate(-45deg)
+            scale(1.15);
+    }
+}
+
+.wish-result{
+
+    min-height:30px;
+
+    color:#ffe39b;
+
+    font-weight:bold;
+}
+
+/* ================= PAGE 4 ================= */
+
+.boxes{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:25px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+}
+
+.box{
+
+    width:155px;
+    height:170px;
+
+    padding:20px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.2),
+            rgba(255,255,255,.06)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.35);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(0,0,0,.3);
+
+    transition:.4s;
+}
+
+.box:hover{
+
+    transform:
+        translateY(-12px)
+        rotate(2deg)
+        scale(1.04);
+
+    border-color:#ffc2ec;
+
+    box-shadow:
+        0 20px 45px
+        rgba(255,90,190,.25);
+}
+
+.box-icon{
+    font-size:65px;
+}
+
+.box-number{
+
+    position:absolute;
+
+    top:10px;
+    left:12px;
+
+    font-size:11px;
+
+    color:#ffd6f3;
+}
+
+.box-result{
+
+    font-size:16px;
+
+    line-height:1.5;
+
+    color:#fff;
+}
+
+.selected{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,108,195,.35),
+            rgba(133,66,178,.4)
+        );
+}
+
+/* ================= PAGE 5 ================= */
+
+#fireworks{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+}
+
+.firework-content{
+
+    position:relative;
+
+    z-index:5;
+}
+
+.glow{
+
+    font-size:
+        clamp(
+            38px,
+            7vw,
+            75px
+        );
+
+    color:#fff;
+
+    text-shadow:
+        0 0 10px #d98cff,
+        0 0 25px #a85cff,
+        0 0 45px #e14cff,
+        0 0 70px #5c7cff;
+
+    animation:
+        glowPulse
+        2s
+        infinite
+        alternate;
+}
+
+@keyframes glowPulse{
+
+    to{
+
+        transform:scale(1.03);
+
+        text-shadow:
+            0 0 15px #fff,
+            0 0 35px #d16cff,
+            0 0 65px #7b5cff;
+    }
+}
+
+.firework-sub{
+
+    color:#e6caff;
+
+    font-size:18px;
+}
+
+/* ================= PAGE 6 ================= */
+
+.chest-wrap{
+
+    width:240px;
+    height:200px;
+
+    margin:25px auto;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.5s;
+}
+
+.chest-wrap:hover{
+    transform:scale(1.06);
+}
+
+.chest-body{
+
+    position:absolute;
+
+    bottom:0;
+    left:15px;
+
+    width:210px;
+    height:115px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #328f8f,
+            #124f60
+        );
+
+    border:
+        4px solid #8de0d5;
+
+    box-shadow:
+        0 25px 45px
+        rgba(0,0,0,.35);
+}
+
+.chest-lid{
+
+    position:absolute;
+
+    top:15px;
+    left:15px;
+
+    width:210px;
+    height:80px;
+
+    border-radius:
+        105px 105px
+        12px 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #59c9bf,
+            #186977
+        );
+
+    border:
+        4px solid #9be7de;
+
+    transform-origin:bottom;
+
+    transition:.7s;
+
+    z-index:3;
+}
+
+.chest-wrap.open
+.chest-lid{
+
+    transform:
+        rotateX(115deg);
+}
+
+.chest-lock{
+
+    position:absolute;
+
+    z-index:5;
+
+    top:75px;
+    left:105px;
+
+    font-size:35px;
+
+    transition:.4s;
+}
+
+.chest-wrap.open
+.chest-lock{
+    opacity:0;
+}
+
+.treasure-light{
+
+    position:absolute;
+
+    width:130px;
+    height:130px;
+
+    left:55px;
+    top:50px;
+
+    border-radius:50%;
+
+    background:#fff4a5;
+
+    filter:blur(30px);
+
+    opacity:0;
+
+    transition:.7s;
+}
+
+.chest-wrap.open
+.treasure-light{
+    opacity:.8;
+}
+
+.final-message{
+
+    display:none;
+
+    width:min(570px,95%);
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(4,31,42,.7);
+
+    border:
+        1px solid
+        rgba(255,255,255,.35);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.4);
+
+    animation:
+        messagePop
+        .7s
+        ease;
+}
+
+@keyframes messagePop{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(25px)
+            scale(.9);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.final-message h2{
+    color:#ffe88b;
+}
+
+.final-message p{
+    color:#e6ffff;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .page{
+        padding:18px;
+    }
+
+    .music-control{
+        top:10px;
+        right:10px;
+        padding:8px 12px;
+        font-size:11px;
+    }
+
+    .access-card{
+        padding:30px 20px;
+    }
+
+    .letter{
+
+        padding:23px;
+
+        max-height:62vh;
+    }
+
+    .boxes{
+
+        gap:12px;
+    }
+
+    .box{
+
+        width:125px;
+        height:145px;
+    }
+
+    .box-icon{
+        font-size:50px;
+    }
+
+    .cake-stage{
+        transform:scale(.85);
+    }
+
+    .btn{
+
+        padding:12px 22px;
+
+        font-size:13px;
+    }
+
+    .code-input{
+        width:230px;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms!important;
+
+        animation-iteration-count:1!important;
+
+        transition-duration:.01ms!important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MUSIC CONTROL
+===================================================== -->
+
+<button
+    class="music-control"
+    id="musicButton"
+    onclick="toggleMusic()"
+>
+    🎵 Music OFF
+</button>
+
+
+<!-- =====================================================
+     PAGE 1
+===================================================== -->
+
+<section
+    class="page active"
+    id="page1"
+>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float1"
+    ></div>
+
+    <div class="content">
+
+        <div class="access-card">
+
+            <div class="lock-icon">
+                🔐
+            </div>
+
+            <div class="access-title">
+                HAMDA'S SECRET WORLD
+            </div>
+
+            <h2>
+                Secret Birthday Access
+            </h2>
+
+            <p>
+                Welcome to a very special place.
+                Only one birthday queen is allowed inside. 👑
+            </p>
+
+            <div class="code-dots">
+
+                <span
+                    class="code-dot"
+                    id="dot1"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot2"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot3"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot4"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot5"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot6"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot7"
+                ></span>
+
+                <span
+                    class="code-dot"
+                    id="dot8"
+                ></span>
+
+            </div>
+
+            <input
+                type="password"
+                id="code"
+                class="code-input"
+                maxlength="8"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                placeholder="••••••••"
+                oninput="updateDots()"
+            >
+
+            <div class="hint">
+
+                Enter your friendship date as the password —
+                without spaces or slashes. 💜
+
+            </div>
+
+            <button
+                class="btn"
+                onclick="unlock()"
+            >
+                Enter The Secret World ✨
+            </button>
+
+            <div
+                class="error"
+                id="error"
+            >
+                Access denied! 😜 Try again, birthday queen.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 2
+===================================================== -->
+
+<section
+    class="page"
+    id="page2"
+>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float2"
+    ></div>
+
+    <div class="content">
+
+        <div class="access-title">
+            SECRET WORLD • 01
+        </div>
+
+        <h2>
+            💌 A Special Letter
+        </h2>
+
+        <p>
+            Something special is waiting for you.
+        </p>
+
+        <div
+            class="envelope"
+            id="envelope"
+            onclick="openLetter()"
+        >
+            💌
+        </div>
+
+        <div
+            class="click-text"
+            id="clickText"
+        >
+            ✨ Tap the envelope to open your secret message
+        </div>
+
+        <div
+            class="letter"
+            id="letter"
+        >
+
+            <h2>
+                Happy 21st, Hamda! 👑
+            </h2>
+
+            <p>
+                Officially 21! 🎂✨
+            </p>
+
+            <br>
+
+            <p>
+                Aaj tumhari life ka ek aur beautiful chapter
+                officially unlock ho gaya hai. And honestly,
+                21 suits you! 💜
+            </p>
+
+            <br>
+
+            <p>
+                May this year bring you countless reasons to
+                smile, amazing adventures, beautiful memories,
+                success, good food and, of course, thoda sa
+                drama because without drama life boring ho jati hai. 😂
+            </p>
+
+            <br>
+
+            <p>
+                Keep shining, keep laughing and keep being
+                the amazing person you are.
+            </p>
+
+            <p class="signature">
+                From your secret birthday world 🌸💜
+            </p>
+
+            <div style="text-align:center">
+
+                <button
+                    class="btn"
+                    onclick="goToPage(3)"
+                >
+                    Continue To Your Wish 🎂
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 3
+===================================================== -->
+
+<section
+    class="page"
+    id="page3"
+>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float3"
+    ></div>
+
+    <div class="content">
+
+        <div class="access-title">
+            SECRET WORLD • 02
+        </div>
+
+        <h1>
+            Make A Wish ✨
+        </h1>
+
+        <p>
+            Close your eyes, make one beautiful wish...
+            then tap the candle. 🕯️
+        </p>
+
+        <div class="cake-stage">
+
+            <div
+                class="cake"
+                onclick="blowCandle()"
+            >
+
+                <div class="cake-top"></div>
+
+                <div class="cake-layer layer1"></div>
+
+                <div class="cake-layer layer2"></div>
+
+                <div class="candle">
+
+                    <div
+                        class="flame"
+                        id="flame"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="wish-result"
+            id="wishResult"
+        >
+            🕯️ Candle is glowing for you...
+        </div>
+
+        <button
+            class="btn"
+            id="wishBtn"
+            style="display:none"
+            onclick="goToPage(4)"
+        >
+            Unlock Birthday Gifts 🎁
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 4
+===================================================== -->
+
+<section
+    class="page"
+    id="page4"
+>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float4"
+    ></div>
+
+    <div class="content">
+
+        <div class="access-title">
+            SECRET WORLD • 03
+        </div>
+
+        <h1>
+            Choose Your Mystery Gift 🎁
+        </h1>
+
+        <p>
+            Three special boxes are waiting.
+            Open all three to reveal your birthday titles.
+        </p>
+
+        <div class="boxes">
+
+            <div
+                class="box"
+                id="box1"
+                onclick="openBox(1)"
+            >
+
+                <span class="box-number">
+                    SECRET #01
+                </span>
+
+                <span
+                    class="box-icon"
+                    id="boxIcon1"
+                >
+                    🎁
+                </span>
+
+            </div>
+
+            <div
+                class="box"
+                id="box2"
+                onclick="openBox(2)"
+            >
+
+                <span class="box-number">
+                    SECRET #02
+                </span>
+
+                <span
+                    class="box-icon"
+                    id="boxIcon2"
+                >
+                    🎁
+                </span>
+
+            </div>
+
+            <div
+                class="box"
+                id="box3"
+                onclick="openBox(3)"
+            >
+
+                <span class="box-number">
+                    SECRET #03
+                </span>
+
+                <span
+                    class="box-icon"
+                    id="boxIcon3"
+                >
+                    🎁
+                </span>
+
+            </div>
+
+        </div>
+
+        <p
+            id="boxStatus"
+            style="
+                margin-top:25px;
+                color:#ffd4f0;
+                font-weight:bold;
+            "
+        >
+            0 / 3 secrets discovered
+        </p>
+
+        <button
+            class="btn"
+            id="fireworkBtn"
+            style="display:none"
+            onclick="goToPage(5)"
+        >
+            Start The Celebration 🎆
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 5
+===================================================== -->
+
+<section
+    class="page"
+    id="page5"
+>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float5"
+    ></div>
+
+    <div class="content firework-content">
+
+        <div class="access-title">
+            SECRET WORLD • 04
+        </div>
+
+        <h1 class="glow">
+            HAPPY 21ST<br>
+            HAMDA! 🎆
+        </h1>
+
+        <p class="firework-sub">
+            Today, your special world is celebrating you. 💜
+        </p>
+
+        <p
+            style="
+                margin-top:15px;
+                font-size:24px;
+            "
+        >
+            ✨ 💜 🎂 👑 🎉 💖 ✨
+        </p>
+
+        <button
+            class="btn"
+            onclick="goToPage(6)"
+        >
+            Find The Final Secret 🗝️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 6
+===================================================== -->
+
+<section
+    class="page"
+    id="page6"
+>
+
+    <div class="stars"></div>
+
+    <div
+        class="floating"
+        id="float6"
+    ></div>
+
+    <div class="content">
+
+        <div class="access-title">
+            SECRET WORLD • FINAL
+        </div>
+
+        <h1>
+            One Last Surprise... 🗝️
+        </h1>
+
+        <p>
+            The final treasure is waiting inside
+            this mysterious chest.
+        </p>
+
+        <div
+            class="chest-wrap"
+            id="chest"
+            onclick="openChest()"
+        >
+
+            <div class="treasure-light"></div>
+
+            <div class="chest-body"></div>
+
+            <div class="chest-lid"></div>
+
+            <div
+                class="chest-lock"
+                id="chestLock"
+            >
+                🔒
+            </div>
+
+        </div>
+
+        <div
+            id="chestHint"
+            style="
+                color:#c8ffff;
+                font-size:13px;
+            "
+        >
+            ✨ Tap the chest to unlock your final message
+        </div>
+
+        <div
+            class="final-message"
+            id="finalMessage"
+        >
+
+            <h2>
+                🥳 HAPPY 21ST BIRTHDAY HAMDA! 🥳
+            </h2>
+
+            <p style="margin-top:18px">
+
+                Congratulations on entering your
+                21st chapter! 🎂💜
+
+                <br><br>
+
+                May your life always be filled with
+                happiness, beautiful memories,
+                success, adventures, peace and
+                people who genuinely make you smile. ✨
+
+                <br><br>
+
+                Stay exactly the amazing, crazy,
+                funny and wonderful person you are.
+                👑
+
+                <br><br>
+
+                And yes...
+
+                <br>
+
+                <b>
+                    Birthday treat is officially due! 😂🎉
+                </b>
+
+            </p>
+
+            <div
+                style="
+                    margin-top:20px;
+                    font-size:25px;
+                "
+            >
+                💜 ✨ 🎂 👑 ✨ 💜
+            </div>
+
+            <button
+                class="btn"
+                onclick="restartExperience()"
+            >
+                Replay The Secret World ↻
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+   FLOATING ELEMENTS
+===================================================== */
+
+function createFloating(id,items){
+
+    const container =
+        document.getElementById(id);
+
+    for(let i=0;i<18;i++){
+
+        const item =
+            document.createElement("span");
+
+        item.className="float-item";
+
+        item.innerText =
+            items[
+                Math.floor(
+                    Math.random()*items.length
+                )
+            ];
+
+        item.style.left =
+            Math.random()*100+"%";
+
+        item.style.animationDuration =
+            (5+Math.random()*5)+"s";
+
+        item.style.animationDelay =
+            Math.random()*6+"s";
+
+        item.style.fontSize =
+            (18+Math.random()*20)+"px";
+
+        container.appendChild(item);
+    }
+}
+
+
+createFloating(
+    "float1",
+    ["✨","🌙","💜","🔐","⭐","☁️"]
+);
+
+createFloating(
+    "float2",
+    ["💗","💜","💌","✨","🌸","⭐"]
+);
+
+createFloating(
+    "float3",
+    ["🎂","🧁","✨","🕯️","💫","⭐"]
+);
+
+createFloating(
+    "float4",
+    ["🎁","🎀","👑","✨","💎","🎉"]
+);
+
+createFloating(
+    "float5",
+    ["✨","⭐","💫","🌟","💥","💜"]
+);
+
+createFloating(
+    "float6",
+    ["💎","👑","✨","💜","🎉","🌟"]
+);
+
+
+/* =====================================================
+   RANDOM STARS
+===================================================== */
+
+document
+    .querySelectorAll(".stars")
+    .forEach(container=>{
+
+        for(let i=0;i<35;i++){
+
+            const star =
+                document.createElement("span");
+
+            star.className="star";
+
+            star.innerText =
+                Math.random()>.5
+                    ? "✦"
+                    : "·";
+
+            star.style.left =
+                Math.random()*100+"%";
+
+            star.style.top =
+                Math.random()*100+"%";
+
+            star.style.animationDelay =
+                Math.random()*3+"s";
+
+            container.appendChild(star);
+
+        }
+
+    });
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+let currentPage=1;
+
+function goToPage(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p=>{
+            p.classList.remove("active");
+        });
+
+    document
+        .getElementById("page"+page)
+        .classList.add("active");
+
+    currentPage=page;
+
+    if(page===5){
+
+        startFireworks();
+
+    }else{
+
+        stopFireworks();
+
+    }
+
+}
+
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+function updateDots(){
+
+    const value =
+        document
+            .getElementById("code")
+            .value;
+
+    for(let i=1;i<=8;i++){
+
+        document
+            .getElementById("dot"+i)
+            .classList.toggle(
+                "active",
+                i<=value.length
+            );
+
+    }
+
+}
+
+
+function unlock(){
+
+    const code =
+        document
+            .getElementById("code")
+            .value;
+
+    const error =
+        document
+            .getElementById("error");
+
+
+    /* ================================================
+       PASSWORD: 12112024
+    ================================================ */
+
+    if(code === "12112024"){
+
+        error.style.display="none";
+
+
+        /* Start Happy Birthday music */
+
+        startMusic();
+
+
+        confetti({
+
+            particleCount:150,
+
+            spread:90,
+
+            origin:{
+                y:.6
+            },
+
+            colors:[
+                "#c86cff",
+                "#ff8dd8",
+                "#ffffff",
+                "#6deaff"
+            ]
+
+        });
+
+
+        setTimeout(()=>{
+
+            goToPage(2);
+
+        },500);
+
+
+    }else{
+
+        error.style.display="block";
+
+
+        document
+            .getElementById("code")
+            .animate(
+                [
+                    {
+                        transform:
+                        "translateX(-8px)"
+                    },
+                    {
+                        transform:
+                        "translateX(8px)"
+                    },
+                    {
+                        transform:
+                        "translateX(0)"
+                    }
+                ],
+                {
+                    duration:300
+                }
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN LETTER
+===================================================== */
+
+function openLetter(){
+
+    document
+        .getElementById("envelope")
+        .style.display="none";
+
+    document
+        .getElementById("clickText")
+        .style.display="none";
+
+    document
+        .getElementById("letter")
+        .style.display="block";
+
+
+    confetti({
+
+        particleCount:120,
+
+        spread:80,
+
+        colors:[
+            "#ff9bdd",
+            "#c47cff",
+            "#ffffff"
+        ]
+
+    });
+
+}
+
+
+/* =====================================================
+   BLOW CANDLE
+===================================================== */
+
+let candleBlown=false;
+
+
+function blowCandle(){
+
+    if(candleBlown)
+        return;
+
+    candleBlown=true;
+
+
+    document
+        .getElementById("flame")
+        .style.display="none";
+
+
+    document
+        .getElementById("wishResult")
+        .innerHTML =
+        "🎉 Wish Granted, Hamda! Your 21st year is officially unlocked! ✨";
+
+
+    document
+        .getElementById("wishBtn")
+        .style.display="inline-block";
+
+
+    confetti({
+
+        particleCount:200,
+
+        spread:110,
+
+        origin:{
+            y:.6
+        },
+
+        colors:[
+            "#ffffff",
+            "#ffd86b",
+            "#d58aff",
+            "#ff8ed5",
+            "#69eaff"
+        ]
+
+    });
+
+}
+
+
+/* =====================================================
+   MYSTERY BOXES
+===================================================== */
+
+let openedBoxes=0;
+
+
+const boxMessages={
+
+    1:
+    "👑 Drama Queen No. 1",
+
+    2:
+    "✨ Forever 21 Legend",
+
+    3:
+    "🎉 Party Kab De Rahi Ho, Hamda?"
+
+};
+
+
+function openBox(number){
+
+    const box =
+        document.getElementById(
+            "box"+number
+        );
+
+    const icon =
+        document.getElementById(
+            "boxIcon"+number
+        );
+
+
+    if(
+        box.classList.contains(
+            "selected"
+        )
+    )
+        return;
+
+
+    box.classList.add("selected");
+
+    icon.className="box-result";
+
+    icon.innerHTML =
+        boxMessages[number];
+
+    openedBoxes++;
+
+
+    document
+        .getElementById("boxStatus")
+        .innerText =
+        openedBoxes+
+        " / 3 secrets discovered";
+
+
+    confetti({
+
+        particleCount:60,
+
+        spread:60,
+
+        origin:{
+            x:.5,
+            y:.6
+        },
+
+        colors:[
+            "#ff9edc",
+            "#d58cff",
+            "#ffe17a"
+        ]
+
+    });
+
+
+    if(openedBoxes===3){
+
+        document
+            .getElementById("boxStatus")
+            .innerText =
+            "🎉 All 3 secrets discovered!";
+
+        document
+            .getElementById("fireworkBtn")
+            .style.display =
+            "inline-block";
+
+    }
+
+}
+
+
+/* =====================================================
+   FIREWORKS
+===================================================== */
+
+const canvas =
+    document.getElementById("fireworks");
+
+const ctx =
+    canvas.getContext("2d");
+
+let particles=[];
+
+let fireworksTimer=null;
+
+
+function resizeCanvas(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+}
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+class Particle{
+
+    constructor(x,y,color){
+
+        this.x=x;
+        this.y=y;
+
+        this.color=color;
+
+        this.radius =
+            Math.random()*2.5+1;
+
+        this.velocity={
+
+            x:
+                (Math.random()-.5)*11,
+
+            y:
+                (Math.random()-.5)*11
+
+        };
+
+        this.alpha=1;
+
+        this.friction=.96;
+
+        this.gravity=.06;
+
+    }
+
+
+    update(){
+
+        this.velocity.x *=
+            this.friction;
+
+        this.velocity.y *=
+            this.friction;
+
+        this.velocity.y +=
+            this.gravity;
+
+        this.x +=
+            this.velocity.x;
+
+        this.y +=
+            this.velocity.y;
+
+        this.alpha -=
+            .014;
+
+    }
+
+
+    draw(){
+
+        ctx.save();
+
+        ctx.globalAlpha =
+            this.alpha;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.radius,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle =
+            this.color;
+
+        ctx.shadowBlur=15;
+
+        ctx.shadowColor =
+            this.color;
+
+        ctx.fill();
+
+        ctx.restore();
+
+    }
+
+}
+
+
+function createFirework(){
+
+    const x =
+        Math.random()*
+        canvas.width;
+
+    const y =
+        70+
+        Math.random()*
+        (canvas.height*.55);
+
+
+    const colors=[
+        "#d879ff",
+        "#ff72c8",
+        "#6ce8ff",
+        "#ffe46c",
+        "#ffffff",
+        "#8c7cff"
+    ];
+
+
+    const color =
+        colors[
+            Math.floor(
+                Math.random()*
+                colors.length
+            )
+        ];
+
+
+    for(let i=0;i<70;i++){
+
+        particles.push(
+            new Particle(
+                x,
+                y,
+                color
+            )
+        );
+
+    }
+
+}
+
+
+function animateFireworks(){
+
+    if(
+        !document
+            .getElementById("page5")
+            .classList
+            .contains("active")
+    )
+        return;
+
+
+    ctx.fillStyle =
+        "rgba(3,5,18,.18)";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    particles =
+        particles.filter(
+            particle =>
+                particle.alpha>0
+        );
+
+
+    particles.forEach(
+        particle=>{
+
+            particle.update();
+
+            particle.draw();
+
+        }
+    );
+
+
+    requestAnimationFrame(
+        animateFireworks
+    );
+
+}
+
+
+function startFireworks(){
+
+    resizeCanvas();
+
+    particles=[];
+
+    clearInterval(
+        fireworksTimer
+    );
+
+    fireworksTimer =
+        setInterval(
+            createFirework,
+            400
+        );
+
+    animateFireworks();
+
+}
+
+
+function stopFireworks(){
+
+    clearInterval(
+        fireworksTimer
+    );
+
+}
+
+
+/* =====================================================
+   HAPPY BIRTHDAY MUSIC
+   BUILT-IN WEB AUDIO MELODY
+===================================================== */
+
+let audioContext=null;
+
+let musicPlaying=false;
+
+let musicTimer=null;
+
+let musicStep=0;
+
+
+/*
+    Notes for a simple
+    Happy Birthday melody.
+
+    C4 = 261.63
+    D4 = 293.66
+    E4 = 329.63
+    F4 = 349.23
+    G4 = 392.00
+    A4 = 440.00
+*/
+
+const notes={
+
+    C4:261.63,
+    D4:293.66,
+    E4:329.63,
+    F4:349.23,
+    G4:392.00,
+    A4:440.00,
+    B4:493.88,
+
+    C5:523.25,
+    D5:587.33,
+    E5:659.25,
+    F5:698.46,
+    G5:783.99,
+    A5:880.00
+
+};
+
+
+/*
+   Melody:
+   Happy Birthday style melody
+*/
+
+const melody=[
+
+    ["G4",1],
+    ["G4",1],
+    ["A4",2],
+    ["G4",2],
+    ["C5",2],
+    ["B4",4],
+
+    ["G4",1],
+    ["G4",1],
+    ["A4",2],
+    ["G4",2],
+    ["D5",2],
+    ["C5",4],
+
+    ["G4",1],
+    ["G4",1],
+    ["G5",2],
+    ["E5",2],
+    ["C5",2],
+    ["B4",2],
+    ["A4",4],
+
+    ["F5",1],
+    ["F5",1],
+    ["E5",2],
+    ["C5",2],
+    ["D5",2],
+    ["C5",4]
+
+];
+
+
+function playNote(note,duration){
+
+    if(!audioContext)
+        return;
+
+
+    const oscillator =
+        audioContext
+            .createOscillator();
+
+    const gain =
+        audioContext
+            .createGain();
+
+
+    oscillator.type="sine";
+
+    oscillator.frequency.value =
+        notes[note];
+
+
+    oscillator.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+
+    const now =
+        audioContext.currentTime;
+
+
+    gain.gain.setValueAtTime(
+        0,
+        now
+    );
+
+    gain.gain.linearRampToValueAtTime(
+        0.12,
+        now+.03
+    );
+
+    gain.gain.setValueAtTime(
+        0.12,
+        now+duration-.08
+    );
+
+    gain.gain.linearRampToValueAtTime(
+        0,
+        now+duration
+    );
+
+
+    oscillator.start(now);
+
+    oscillator.stop(
+        now+duration+.02
+    );
+
+}
+
+
+function playNextNote(){
+
+    if(!musicPlaying)
+        return;
+
+
+    const item =
+        melody[musicStep];
+
+
+    const note =
+        item[0];
+
+    const beats =
+        item[1];
+
+
+    const beatLength =
+        0.34;
+
+
+    const duration =
+        beats*beatLength;
+
+
+    playNote(
+        note,
+        duration*.9
+    );
+
+
+    musicStep++;
+
+
+    if(
+        musicStep>=melody.length
+    ){
+
+        musicStep=0;
+
+    }
+
+
+    musicTimer =
+        setTimeout(
+            playNextNote,
+            duration*1000
+        );
+
+}
+
+
+function startMusic(){
+
+    if(musicPlaying)
+        return;
+
+
+    try{
+
+        if(!audioContext){
+
+            audioContext =
+                new(
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+
+        }
+
+
+        if(
+            audioContext.state===
+            "suspended"
+        ){
+
+            audioContext.resume();
+
+        }
+
+
+        musicPlaying=true;
+
+        musicStep=0;
+
+
+        document
+            .getElementById(
+                "musicButton"
+            )
+            .innerText=
+            "🎵 Music ON";
+
+
+        playNextNote();
+
+    }catch(error){
+
+        console.log(
+            "Music could not start:",
+            error
+        );
+
+    }
+
+}
+
+
+function stopMusic(){
+
+    musicPlaying=false;
+
+    clearTimeout(
+        musicTimer
+    );
+
+
+    document
+        .getElementById(
+            "musicButton"
+        )
+        .innerText=
+        "🔇 Music OFF";
+
+}
+
+
+function toggleMusic(){
+
+    if(musicPlaying){
+
+        stopMusic();
+
+    }else{
+
+        startMusic();
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL CHEST
+===================================================== */
+
+let chestOpened=false;
+
+
+function openChest(){
+
+    if(chestOpened)
+        return;
+
+
+    chestOpened=true;
+
+
+    const chest =
+        document.getElementById(
+            "chest"
+        );
+
+
+    chest.classList.add("open");
+
+
+    document
+        .getElementById(
+            "chestLock"
+        )
+        .innerText="🔓";
+
+
+    document
+        .getElementById(
+            "chestHint"
+        )
+        .style.display="none";
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById(
+                "finalMessage"
+            )
+            .style.display="block";
+
+
+        confetti({
+
+            particleCount:300,
+
+            spread:140,
+
+            origin:{
+                y:.55
+            },
+
+            colors:[
+                "#ffffff",
+                "#ffe27a",
+                "#d48cff",
+                "#5debd5",
+                "#ff91d8"
+            ]
+
+        });
+
+    },500);
+
+}
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restartExperience(){
+
+    currentPage=1;
+
+    candleBlown=false;
+
+    openedBoxes=0;
+
+    chestOpened=false;
+
+
+    /*
+       Keep music playing on replay.
+       User can turn it off from button.
+    */
+
+
+    document
+        .getElementById("code")
+        .value="";
+
+    updateDots();
+
+
+    document
+        .getElementById("error")
+        .style.display="none";
+
+
+    /* Letter reset */
+
+    document
+        .getElementById("envelope")
+        .style.display="flex";
+
+    document
+        .getElementById("clickText")
+        .style.display="block";
+
+    document
+        .getElementById("letter")
+        .style.display="none";
+
+
+    /* Candle reset */
+
+    document
+        .getElementById("flame")
+        .style.display="block";
+
+    document
+        .getElementById("wishResult")
+        .innerHTML=
+        "🕯️ Candle is glowing for you...";
+
+    document
+        .getElementById("wishBtn")
+        .style.display="none";
+
+
+    /* Boxes reset */
+
+    for(let i=1;i<=3;i++){
+
+        const box =
+            document.getElementById(
+                "box"+i
+            );
+
+        box.classList.remove(
+            "selected"
+        );
+
+
+        const icon =
+            document.getElementById(
+                "boxIcon"+i
+            );
+
+        icon.className=
+            "box-icon";
+
+        icon.innerHTML=
+            "🎁";
+
+    }
+
+
+    document
+        .getElementById("boxStatus")
+        .innerText=
+        "0 / 3 secrets discovered";
+
+
+    document
+        .getElementById("fireworkBtn")
+        .style.display="none";
+
+
+    /* Chest reset */
+
+    document
+        .getElementById("chest")
+        .classList
+        .remove("open");
+
+
+    document
+        .getElementById("chestLock")
+        .innerText="🔒";
+
+
+    document
+        .getElementById("chestHint")
+        .style.display="block";
+
+
+    document
+        .getElementById("finalMessage")
+        .style.display="none";
+
+
+    goToPage(1);
+
+}
+
+</script>
+
+</body>
+</html>
